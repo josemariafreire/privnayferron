@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nayara Ferron — Meu privado</title>
+<meta name="description" content="O lado mais secreto da Nayara Ferron: prévias exclusivas e assinaturas a partir de R$ 11,90.">
+<meta name="theme-color" content="#f6f3ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nayara Ferron — Meu privado">
+<meta property="og:description" content="Prévias exclusivas e assinaturas a partir de R$ 11,90. Conheça meu lado mais secreto.">
+<meta property="og:image" content="https://pub-2740523ba6b94243b6ba2be80f8df683.r2.dev/WhatsApp%20Image%202026-11-30%20at%2011.58.26.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nayara Ferron — Meu privado">
+<meta name="twitter:description" content="Prévias exclusivas e assinaturas a partir de R$ 11,90.">
+<meta name="twitter:image" content="https://pub-2740523ba6b94243b6ba2be80f8df683.r2.dev/WhatsApp%20Image%202026-11-30%20at%2011.58.26.jpeg">
 <style>
 :root{--bg:#0f0e14;--card:#191821;--ink:#f3efe8;--mute:#9a95a6;--line:#2a2833;--a1:#e8873f;--a2:#f0c49a;--a3:#e9a595;--lock:#22202b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="light"]{--bg:#f6f3ee;--card:#fff;--ink:#1b1a22;--mute:#76727f;--line:#e6e1d8;--lock:#efeae0}
@@ -67,7 +77,6 @@ a.plan{text-decoration:none}
 .media.cens .pv{filter:blur(30px) brightness(.75);transform:scale(1.15)}
 .media>.cz{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .4s}
 .media.cens>.cz{opacity:1}
-.snd{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
 .plan.tg{justify-content:center;margin-top:14px}
 </style>
 </head>
@@ -116,8 +125,9 @@ usd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.
 bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
 lock:'<svg class="lockic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'};
 
+function updateStats(){ $("#stats").innerHTML=`<span>5.000 fotos</span><span>▶ 1.000</span><span>♥ ${(1000000+S.likes.length).toLocaleString("pt-BR")}</span>`; }
 function render(){
-  $("#stats").innerHTML=`<span>5.000 fotos</span><span>▶ 1.000</span><span>♥ ${(1000000+S.likes.length).toLocaleString("pt-BR")}</span>`;
+  updateStats();
   document.querySelectorAll(".tab")[0].textContent="6.000 Postagens";
   document.querySelectorAll(".tab")[1].textContent="10.000 Mídias";
   $("#feed").innerHTML=POSTS.map(p=>{
@@ -127,33 +137,27 @@ function render(){
       :`<img class="pv" src="${p.src}" alt="" draggable="false">`;
     return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Nayara Ferron</b><small>@eunayferron · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
-    <div class="media" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>Assine para ver o vídeo completo</span></div></div>
-    <div class="acts"><div><button class="ib ${S.likes.includes(p.id)?"on":""}" data-l="${p.id}">${ic.heart}</button><button class="ib" data-c="1">${ic.chat}</button><button class="ib" data-tip="1">${ic.usd}</button></div><button class="ib ${S.saved.includes(p.id)?"on":""}" data-b="${p.id}" style="${S.saved.includes(p.id)?"color:var(--a1)":""}">${ic.bm}</button></div></article>`}).join("");
+    <div class="media" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>${p.type==="video"?"Assine para ver o vídeo completo":"Assine para ver a foto completa"}</span></div></div>
+    <div class="acts"><div><button class="ib ${S.likes.includes(p.id)?"on":""}" data-l="${p.id}" aria-label="Curtir" aria-pressed="${S.likes.includes(p.id)}">${ic.heart}</button><button class="ib" data-c="1" aria-label="Comentar">${ic.chat}</button><button class="ib" data-tip="1" aria-label="Enviar mimo">${ic.usd}</button></div><button class="ib ${S.saved.includes(p.id)?"on":""}" data-b="${p.id}" style="${S.saved.includes(p.id)?"color:var(--a1)":""}" aria-label="Salvar" aria-pressed="${S.saved.includes(p.id)}">${ic.bm}</button></div></article>`}).join("");
   applySound();
 }
-let sound=false;
+let sound=true;
 function applySound(){
   document.querySelectorAll("video.pv").forEach(v=>{
     v.muted=v.dataset.mute==="1"?true:!sound;
-    const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;sound=false;v.play().catch(()=>{});syncIcon()});
+    const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;v.play().catch(()=>{})});
   });
-  syncIcon();
 }
-function syncIcon(){document.querySelectorAll(".snd").forEach(b=>b.textContent=sound?"🔊":"🔇")}
 let autoSound=true;
-["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev,e=>{
+["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
   if(!autoSound)return;autoSound=false;
-  if(e.target.closest&&e.target.closest("[data-snd]"))return;
   sound=true;applySound();
 },{passive:true}));
 document.addEventListener("click",e=>{
-  const sb=e.target.closest("[data-snd]");if(sb){autoSound=false;sound=!sound;applySound()}
-});
-document.addEventListener("click",e=>{
   const t=e.target.closest("button,.promo-h");if(!t)return;const d=t.dataset;
   if(d.s)window.scrollTo({top:0,behavior:"smooth"});
-  if(d.l){const i=+d.l;S.likes=S.likes.includes(i)?S.likes.filter(x=>x!==i):[...S.likes,i];save();render()}
-  if(d.b){const i=+d.b;S.saved=S.saved.includes(i)?S.saved.filter(x=>x!==i):[...S.saved,i];save();render()}
+  if(d.l){const i=+d.l;S.likes=S.likes.includes(i)?S.likes.filter(x=>x!==i):[...S.likes,i];save();const on=S.likes.includes(i);t.classList.toggle("on",on);t.setAttribute("aria-pressed",on);updateStats()}
+  if(d.b){const i=+d.b;S.saved=S.saved.includes(i)?S.saved.filter(x=>x!==i):[...S.saved,i];save();const on=S.saved.includes(i);t.classList.toggle("on",on);t.style.color=on?"var(--a1)":"";t.setAttribute("aria-pressed",on)}
   if(d.c)toast("Assine para comentar");
   if(d.tip)toast("Assine para enviar um mimo");
   if(d.t){tab=d.t;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));render()}
