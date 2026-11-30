@@ -102,7 +102,7 @@ a.plan{text-decoration:none}
 const AV="https://pub-c5555c016df64be7a4517f7520e6b236.r2.dev/WhatsApp%20Image%202026-11-30%20at%2015.24.44.jpeg";
 const POSTS=[
 {id:1,t:"Prévia do privado 🔥",type:"video",blur:5,mute:false,src:"https://pub-60fb9d5612364543a714fe359f4ad941.r2.dev/WhatsApp%20Video%202026-11-30%20at%2015.24.46.mp4",d:"Hoje"},
-{id:2,t:"Prévia do privado 🔥",type:"video",blur:10,mute:true,src:"https://pub-209b3159276e48808e56ee99067b9aac.r2.dev/download%20(2).mp4",d:"Ontem"}];
+{id:2,t:"Prévia do privado 🔥",type:"video",blur:5,mute:true,src:"https://pub-209b3159276e48808e56ee99067b9aac.r2.dev/download%20(2).mp4",d:"Ontem"}];
 let S={likes:[],saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem("nayferron_state")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("nayferron_state",JSON.stringify(S))}catch(e){}};
@@ -122,7 +122,7 @@ function render(){
   $("#feed").innerHTML=POSTS.map(p=>{
     const meta=p.type==="video"?"▶ 1 vídeo":"1 foto";
     const pv=p.type==="video"
-      ?`<video class="pv" data-blur="${p.blur||10}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
+      ?`<video class="pv" data-blur="${p.blur||5}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
       :`<img class="pv" src="${p.src}" alt="" draggable="false">`;
     return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Nayara Ferron</b><small>@eunayferron · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
@@ -160,7 +160,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("timeupdate",e=>{
   const v=e.target;if(!v.matches||!v.matches("video.pv"))return;
-  const m=v.closest(".media");if(m)m.classList.toggle("cens",v.currentTime>=(+v.dataset.blur||10));
+  const m=v.closest(".media");if(m)m.classList.toggle("cens",v.currentTime>=(+v.dataset.blur||5));
 },true);
 render();
 </script>
